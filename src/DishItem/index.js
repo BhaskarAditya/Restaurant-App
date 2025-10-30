@@ -29,11 +29,11 @@ const DishItem = ({
 
   const renderControllerButton = () => (
     <div className="controller-container d-flex align-items-center bg-success">
-      <button type="button" className="button" onClick={onDecreaseQuantity}>
+      <button className="button" type="button" onClick={onDecreaseQuantity}>
         -
       </button>
       <p className="quantity">{getQuantity()}</p>
-      <button type="button" className="button" onClick={onIncreaseQuantity}>
+      <button className="button" type="button" onClick={onIncreaseQuantity}>
         +
       </button>
     </div>
@@ -44,9 +44,7 @@ const DishItem = ({
       <div
         className={`veg-border ${dishType === 1 ? 'non-veg-border' : ''} me-3`}
       >
-        <div
-          className={` veg-round ${dishType === 1 ? 'non-veg-round' : ''}`}
-        />
+        <div className={`veg-round ${dishType === 1 ? 'non-veg-round' : ''}`} />
       </div>
       <div className="dish-details-container">
         <h1 className="dish-name">{dishName}</h1>
@@ -59,13 +57,12 @@ const DishItem = ({
           <p className="not-availability-text text-danger">Not available</p>
         )}
         {addonCat.length !== 0 && (
-          <p className="addon-availability-text mb-0">
-            Customizations available
-          </p>
+          <p className="addon-availability-text">Customizations available</p>
         )}
       </div>
+
       <p className="dish-calories text-warning">{dishCalories} calories</p>
-      <img className="dish-image" src={dishImage} alt={dishImage} />
+      <img className="dish-image" alt={dishName} src={dishImage} />
     </li>
   )
 }

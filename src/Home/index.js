@@ -9,9 +9,9 @@ const Home = () => {
   const [isLoading, setIsLoading] = useState(true)
   const [response, setResponse] = useState([])
   const [activeCategoryId, setActiveCategoryId] = useState('')
-  const [activeTab, setActiveTab] = useState(response.menuCategoryId)
-  console.log(activeTab)
+
   const [cartItems, setCartItems] = useState([])
+
   const addItemToCart = dish => {
     const isAlreadyExists = cartItems.find(item => item.dishId === dish.dishId)
     if (!isAlreadyExists) {
@@ -75,17 +75,16 @@ const Home = () => {
 
   useEffect(() => {
     fetchRestaurantApi()
-    // eslint-disable
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const onUpdateActiveCategory = menuCategoryId => {
+  const onUpdateActiveCategoryIdx = menuCategoryId =>
     setActiveCategoryId(menuCategoryId)
-  }
 
   const renderTabMenuList = () =>
     response.map(eachCategory => {
       const onClickHandler = () =>
-        onUpdateActiveCategory(eachCategory.menuCategoryId)
+        onUpdateActiveCategoryIdx(eachCategory.menuCategoryId)
 
       return (
         <li
@@ -143,4 +142,5 @@ const Home = () => {
     </div>
   )
 }
+
 export default Home
